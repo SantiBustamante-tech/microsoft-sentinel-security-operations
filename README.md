@@ -1,4 +1,3 @@
-# microsoft-sentinel-security-operations
 # Security Operations & Threat Detection
 
 ## Project Overview
