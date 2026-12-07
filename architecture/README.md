@@ -2,6 +2,10 @@
 
 I set up a Microsoft Sentinel environment in Azure to practice security monitoring, threat hunting, incident investigation, detection engineering, and automated response.
 
+## Architecture Diagram
+
+![Architecture Diagram](architecture-diagram.png)
+
 ## Environment
 
 | Component | Configuration |
@@ -33,6 +37,22 @@ The lab uses simulated security telemetry from multiple platforms, including:
 - Okta
 - AWS
 - Microsoft threat intelligence
+- 
+## Azure Resources
+
+![Resource Group](resource-group.png)
+
+## Log Analytics Workspace
+
+![Workspace](sentinel-workspace.png)
+
+## Microsoft Defender Integration
+
+![Defender Integration](defender-integration.png)
+
+## Automation Accounts
+
+![Automation Accounts](automation-accounts.png)
 
 ## Data Flow
 
