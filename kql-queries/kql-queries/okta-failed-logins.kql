@@ -1,0 +1,8 @@
+OktaV2_CL
+| where OriginalOutcomeResult == "FAILURE"
+| summarize
+    FailedAttempts = count(),
+    DistinctIPs = dcount(SrcIpAddr),
+    Countries = make_set(SrcGeoCountry)
+    by ActorUsername
+| sort by FailedAttempts desc
