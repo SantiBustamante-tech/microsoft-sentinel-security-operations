@@ -1,0 +1,7 @@
+AWSCloudTrail
+| where isnotempty(ErrorCode)
+| summarize
+    FailedCalls = count(),
+    ErrorCodes = make_set(ErrorCode)
+    by UserIdentityUserName, EventName
+| sort by FailedCalls desc
