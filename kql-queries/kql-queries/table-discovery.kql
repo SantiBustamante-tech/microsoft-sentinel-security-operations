@@ -1,0 +1,14 @@
+union withsource=TableName
+    SecurityEvent,
+    CommonSecurityLog,
+    AWSCloudTrail,
+    CrowdStrikeAlerts,
+    CrowdStrikeDetections,
+    CrowdStrikeHosts,
+    CrowdStrikeVulnerabilities,
+    GCPAuditLogs,
+    ThreatIntelIndicators,
+    SecurityAlert,
+    OktaV2_CL
+| summarize EventCount = count() by TableName
+| sort by EventCount desc
