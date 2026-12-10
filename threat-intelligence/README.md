@@ -44,7 +44,7 @@ I used KQL inner joins to correlate active IPv4 threat intelligence indicators w
 
 The queries were designed to identify potential communication with known malicious infrastructure.
 
-[Firewall IOC Matching](queries/firewall-ioc-matching.kql) | [AWS IOC Matching](queries/aws-ioc-matching.kql)
+[Firewall IOC Matching](firewall-ioc-matching.kql) | [AWS IOC Matching](aws-ioc-matching.kql)
 
 ![Firewall IOC Matching](screenshots/firewall-ioc-matching.png)
 
@@ -52,7 +52,7 @@ The queries were designed to identify potential communication with known malicio
 
 I analyzed active indicator records by observable type, average confidence score, and age distribution.
 
-[Indicator Confidence](queries/indicator-confidence.kql) | [Indicator Age](queries/indicator-age.kql)
+[Indicator Confidence](indicator-confidence.kql) | [Indicator Age](indicator-age.kql)
 
 ![Indicator Confidence](screenshots/indicator-confidence.png)
 
