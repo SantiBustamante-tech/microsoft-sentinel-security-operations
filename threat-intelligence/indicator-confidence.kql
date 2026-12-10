@@ -1,0 +1,7 @@
+ThreatIntelIndicators
+| where IsActive == true
+| summarize
+    TotalIndicators = count(),
+    AvgConfidence = avg(Confidence)
+    by ObservableKey
+| sort by TotalIndicators desc
