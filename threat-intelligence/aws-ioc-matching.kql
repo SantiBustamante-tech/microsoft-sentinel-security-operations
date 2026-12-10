@@ -1,0 +1,14 @@
+let ti_ips = ThreatIntelIndicators
+| where IsActive == true
+| where ObservableKey == "ipv4-addr"
+| where Confidence > 50
+| project ObservableValue, Confidence;
+AWSCloudTrail
+| join kind=inner ti_ips on $left.SourceIpAddress == $right.ObservableValue
+| project
+    TimeGenerated,
+    UserIdentityUserName,
+    EventName,
+    SourceIpAddress,
+    TI_Confidence = Confidence
+| sort by TimeGenerated desc
