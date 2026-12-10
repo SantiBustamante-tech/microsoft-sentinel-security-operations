@@ -1,0 +1,12 @@
+ThreatIntelIndicators
+| where TimeGenerated > ago(24h)
+| project
+    TimeGenerated,
+    ObservableKey,
+    ObservableValue,
+    Confidence,
+    IsActive,
+    ValidFrom,
+    ValidUntil
+| sort by TimeGenerated desc
+| take 20
