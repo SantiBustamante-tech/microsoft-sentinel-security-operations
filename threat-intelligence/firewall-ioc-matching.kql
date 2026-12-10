@@ -1,0 +1,15 @@
+let ti_ips = ThreatIntelIndicators
+| where IsActive == true
+| where ObservableKey == "ipv4-addr"
+| where Confidence > 50
+| project ObservableValue, Confidence;
+CommonSecurityLog
+| where DeviceVendor == "Palo Alto Networks"
+| join kind=inner ti_ips on $left.DestinationIP == $right.ObservableValue
+| project
+    TimeGenerated,
+    SourceIP,
+    DestinationIP,
+    DeviceAction,
+    TI_Confidence = Confidence
+| sort by TimeGenerated desc
