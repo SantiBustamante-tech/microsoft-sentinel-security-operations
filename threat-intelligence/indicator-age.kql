@@ -1,0 +1,9 @@
+ThreatIntelIndicators
+| where IsActive == true
+| extend AgeInDays = datetime_diff('day', now(), ValidFrom)
+| summarize count() by AgeCategory = case(
+    AgeInDays <= 7, "Last 7 days",
+    AgeInDays <= 30, "Last 30 days",
+    AgeInDays <= 90, "Last 90 days",
+    "Older than 90 days"
+)
