@@ -28,7 +28,7 @@ I configured the Microsoft Defender Threat Intelligence data connector to ingest
 
 I used KQL to explore available threat intelligence records, including IP addresses, domains, URLs, and file hashes.
 
-[Indicator Discovery Query](queries/indicator-discovery.kql) | [Recent Indicators Query](queries/recent-indicators.kql)
+[Indicator Discovery Query](indicator-discovery.kql) | [Recent Indicators Query](queries/recent-indicators.kql)
 
 ![Indicator Discovery](screenshots/indicator-discovery.png)
 
